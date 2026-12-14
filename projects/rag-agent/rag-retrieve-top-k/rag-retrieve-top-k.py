@@ -30,13 +30,12 @@ def retrieve_top_k(query_embedding, chunks, k):
         else:
             score = score / (c * q)
 
-        # Create a copy instead of modifying original chunk
+
         record = chunk.copy()
         record["score"] = score
 
         temp.append(record)
 
-    # Sort in descending order of similarity
     temp = sorted(temp, key=lambda x: x["score"], reverse=True)
 
     return temp[:k]
